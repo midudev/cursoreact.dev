@@ -5,3 +5,8 @@ allowBuilds:
   esbuild: true
   workerd: true
   rome: false
+overrides:
+  # @swc/core >=1.16.12 ships compressed native addons that unpack into a cache dir
+  # at first load. The Cloudflare Workers Builds container fails SWC's cache-dir
+  # permission check, so the demos build breaks. 1.16.2 is the last plain addon.
+  '@swc/core@1.16.22': 1.16.2
