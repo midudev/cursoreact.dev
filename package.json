@@ -11,7 +11,8 @@
     "deploy": "pnpm build && wrangler deploy",
     "astro": "astro",
     "build:demos": "node scripts/build-demos.mjs",
-    "verify": "node scripts/verify-site.mjs"
+    "verify": "node scripts/verify-site.mjs",
+    "lint": "oxlint"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -24,7 +25,7 @@
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "eslint": "10.15.0",
+    "oxlint": "1.96.0",
     "wrangler": "4.162.0"
   },
   "engines": {
