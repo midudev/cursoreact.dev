@@ -7,13 +7,15 @@ import Footer from "../components/Footer.astro"
 export function getStaticPaths() { return CLASES.map((info, index) => ({ params: { clase: info.slug }, props: { info, index } })) }
 interface Props { info: (typeof CLASES)[number]; index: number }
 const { info, index } = Astro.props
+import { lessons } from "../data/lessons"
+const lesson = lessons[info.slug]
 const modules = import.meta.glob('../clases/*.mdx')
 const module = modules[`../clases/${info.slug}.mdx`]
 const Content = module ? (await module() as { default: any }).default : null
 ---
-<Layout title={`${info.title} | Curso React gratis de midudev`} description={info.description} jsonLd={{
+<Layout title={`${lesson.title} | Curso de React`} description={lesson.description} jsonLd={{
   "@context": "https://schema.org", "@graph": [
-    { "@type": "LearningResource", name: info.title, description: info.description, inLanguage: "es", isAccessibleForFree: true, learningResourceType: "Clase", url: `https://cursoreact.dev/${info.slug}`, isPartOf: { "@type": "Course", name: "Curso de React de midudev", url: "https://cursoreact.dev/" } },
+    { "@type": "LearningResource", name: info.title, description: lesson.description, inLanguage: "es", isAccessibleForFree: true, learningResourceType: "Clase", url: `https://cursoreact.dev/${info.slug}`, isPartOf: { "@type": "Course", name: "Curso de React de midudev", url: "https://cursoreact.dev/" } },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Curso React", item: "https://cursoreact.dev/" }, { "@type": "ListItem", position: 2, name: info.title, item: `https://cursoreact.dev/${info.slug}` }] }
   ]
 }}>
@@ -34,6 +36,7 @@ const Content = module ? (await module() as { default: any }).default : null
           {info.web && <a class="resource" href={info.web} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-14-3h1m2 0h1"/></svg><span>Probar demo<small>Abre la aplicación en vivo</small></span><span aria-hidden="true">↗</span></a>}
           <a class="resource resource-youtube" href={`https://www.youtube.com/watch?v=${info.id}`} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1C2 9.1 2 12 2 12s0 2.9.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.4-1.9.4-4.8.4-4.8s0-2.9-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg><span>Ver en YouTube<small>Comentarios y más vídeos</small></span><span aria-hidden="true">↗</span></a>
         </nav>
+        <p class="my-5"><a class="text-sky-800 underline" href={`https://www.reactjs.wiki/${lesson.slug}`}>React Wiki · {lesson.question}</a></p>
         <VideoGuide slug={info.slug} />
         <div class="lesson-notes prose prose-slate max-w-none prose-a:text-sky-800">{Content ? <Content components={{ h1: "h2" }} /> : <p>{info.description}</p>}</div>
         <nav aria-label="Siguiente y anterior clase" class="my-10 flex justify-between gap-5 text-sm font-semibold text-sky-800">

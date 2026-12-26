@@ -1,4 +1,6 @@
 ---
+const videos = import.meta.glob<{ duration: number }>('../data/transcripts/*.json', { eager: true })
+const minutes = Math.round(Object.values(videos).reduce((sum, video) => sum + video.duration, 0) / 60)
 import Layout from "../layouts/Layout.astro"
 import { CLASES } from "../consts"
 import Hero from "../components/Hero.astro"
@@ -7,7 +9,7 @@ import Footer from "../components/Footer.astro"
 import GitHubStar from "../components/GitHubStar.astro"
 ---
 
-<Layout title="Curso de React gratis: 14 clases, proyectos y vídeos | midudev" jsonLd={{
+<Layout title="Curso de React gratis con midudev · 14 clases y proyectos" jsonLd={{
   "@context": "https://schema.org", "@type": "Course",
   name: "Curso de React de midudev", description: "Aprende React desde cero con proyectos, vídeos y código gratis.",
   url: "https://cursoreact.dev/", inLanguage: "es", isAccessibleForFree: true,
@@ -28,6 +30,18 @@ import GitHubStar from "../components/GitHubStar.astro"
     <GitHubStar />
     <Hero />
     <Clases />
+    <section class="mx-auto max-w-3xl space-y-4 leading-relaxed text-slate-700">
+      <h2 class="text-2xl font-bold text-slate-900">Qué aprenderás en el curso de React</h2>
+      <p>Empiezas con una tarjeta de perfil para entender JSX y las props. Después construyes un tres en raya y decides qué datos debe guardar cada componente. Cuando llegues a los efectos, aprenderás a sincronizar la interfaz con datos externos y a extraer la lógica repetida en hooks.</p>
+      <p>En la segunda parte crearás un router y una lista de tareas con TypeScript. Practicarás con Redux, React Query y Zustand en proyectos separados para entender cuándo gestionar el estado de una pantalla y cuándo guardar en caché la respuesta del servidor.</p>
+      <h2 class="text-2xl font-bold text-slate-900">Preguntas frecuentes</h2>
+      <h3 class="font-bold">¿Cuánto dura?</h3>
+      <p>Los vídeos suman aproximadamente {Math.floor(minutes / 60)} horas y {minutes % 60} minutos. Reserva tiempo adicional para escribir el código, probar los proyectos y depurar tus soluciones.</p>
+      <h3 class="font-bold">¿Qué necesito para empezar?</h3>
+      <p>Conviene saber HTML, CSS y JavaScript, sobre todo funciones, arrays y promesas. Puedes empezar sin experiencia en React. Para practicar en local usa un editor, un navegador y Node.js.</p>
+      <h3 class="font-bold">¿Cómo practico las pruebas técnicas?</h3>
+      <p>Lee el enunciado antes de ver la solución. Prueba tu aplicación sin datos, durante la carga y con un error de red. Después contrasta tu implementación con el código de la clase.</p>
+    </section>
     <Footer />
   </div>
 </Layout>
