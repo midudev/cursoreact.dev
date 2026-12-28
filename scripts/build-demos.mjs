@@ -5,7 +5,7 @@ const demos = (await readdir('demos', { withFileTypes: true })).filter(d => d.is
 for (const slug of demos) {
   const output = resolve('public/demos', slug)
   await mkdir(output, { recursive: true })
-  const result = spawnSync('pnpm', ['exec', 'vite', 'build', '--base', `/demos/${slug}/`, '--outDir', output, '--emptyOutDir'], { cwd: resolve('demos', slug), stdio: 'inherit' })
+  const result = spawnSync('bunx', ['vite', 'build', '--base', `/demos/${slug}/`, '--outDir', output, '--emptyOutDir'], { cwd: resolve('demos', slug), stdio: 'inherit' })
   if (result.status !== 0) process.exit(result.status || 1)
   const path = resolve(output, 'index.html')
   let html = await readFile(path, 'utf8')

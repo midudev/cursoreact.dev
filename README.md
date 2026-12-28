@@ -51,11 +51,11 @@ Curso gratuito para aprender **React** desde cero y basado en proyectos.
 
 ## 🚀 Ejecutar en local
 
-Necesitas Node.js 22.23.4 o superior y [pnpm](https://pnpm.io).
+Necesitas Node.js 22.23.4 o superior y [Bun](https://bun.sh).
 
 ```sh
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 Cada proyecto de la carpeta `demos/` es independiente y mantiene las versiones de React y bibliotecas usadas en su clase.
